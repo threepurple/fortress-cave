@@ -1,0 +1,6 @@
+Fortress Cave asset credits
+
+Sprite, wall texture, and floor texture resources adapted from Freedoom Phase 1 v0.13.0.
+Freedoom contributors: https://freedoom.github.io/
+License: 3-clause BSD. See FREEDOOM-COPYING.txt for the full license and conditions.
+The assets are Freedoom replacement artwork, not original Doom game assets.
