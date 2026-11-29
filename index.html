@@ -231,40 +231,6 @@ document.querySelectorAll('[data-move]').forEach(b=>{let m=b.dataset.move;const 
 
 // Rare interference, blood smears, moving shadows and a brief alien claw striking the menu glass.
 function menuGlitchLoop(){if(screen.classList.contains('hidden')){setTimeout(menuGlitchLoop,2400);return}const effects=['glitch','blood','shadow','cracked'];let effect=effects[Math.floor(Math.random()*effects.length)];screen.classList.add(effect);setTimeout(()=>screen.classList.remove(effect),effect==='cracked'?1750:1000);setTimeout(menuGlitchLoop,4200+Math.random()*5200)}setTimeout(menuGlitchLoop,1700);
-if(true){
- const out=document.createElement('div');out.id='fcTest';out.style='position:fixed;z-index:10000;left:4px;right:4px;top:4px;max-height:40vh;overflow:auto;background:#07130e;color:#d6ffd6;border:2px solid #8f8;padding:9px;font:12px monospace;white-space:pre-wrap';document.body.appendChild(out);let reports=[];
- function check(label,ok){reports.push((ok?'PASS ':'FAIL ')+label);out.textContent=reports.join('\n');if(!ok)throw Error('FAIL '+label)}
- const wait=ms=>new Promise(r=>setTimeout(r,ms));function near(o,dy=1){player.x=o.x;player.y=o.y+dy;player.a=Math.atan2(o.y-player.y,o.x-player.x);player.mineCd=0;player.fireCd=0}
- async function run(){try{
-  start();phase=3;enemyCore=1;enemies=[];player.x=17.5;player.y=16.5;player.a=-Math.PI/2;player.fireCd=0;shoot();check('stage 1 core triggers transition',phase===4&&!!document.getElementById('nextLevelBtn'));
-  document.getElementById('nextLevelBtn').click();check('stage 2 starts on dirt slope with no aliens',chapter===2&&area==='surface'&&player.y===19&&enemies.length===0);
-  check('stage 2 boundary autosaved',JSON.parse(localStorage.getItem(saveKey(1))).chapter===2);
-  near(S.trees[0]);mine();player.mineCd=0;mine();player.mineCd=0;mine();check('3 wood collected',build.wood===3);
-  near(S.coal);mine();near(S.furnace,1);use();check('coal added to furnace',build.coalLoaded&&build.coal===0);
-  near(S.iron);mine();near(S.furnace,1);use();check('iron loaded; nails require real furnace countdown',build.ironLoaded&&build.timer>0);use();check('nails are not awarded instantly',build.nails===0);update(12.1);near(S.furnace,1);use();check('nails become available after countdown',build.nails===1);
-  near(S.stairs,1);use();await wait(480);check('stairs reach upstairs',area==='upper');near(S.wall,1);use();await wait(1900);check('green wall becomes wooden wall',build.finished&&document.getElementById('banner').classList.contains('show'));
-  check('stage 2 upper checkpoint saved',JSON.parse(localStorage.getItem(saveKey(1))).area==='upper');loadSlot(1);check('loading completed stage 2 resumes at interlude',chapter===2&&build.finished&&!!document.getElementById('nextStoryBtn'));document.getElementById('nextStoryBtn').click();check('radio chapter starts with three batteries',chapter===3&&story.batteries.length===3);
-  for(const b of story.batteries){near(b);mine();}check('three batteries recovered',story.carried===3);
-  near({x:19,y:7.3},1);use();await wait(500);check('radio presents rescue briefing before descent',chapter===3&&!!document.getElementById('descendBtn'));document.getElementById('descendBtn').click();check('descent opens rescue tunnel chapter',chapter===4&&area==='tunnels');
-  check('tunnel objects reachable in floor grid',[[4,5],[5,10],[10,4],[11,11],[18,17],[20,5]].every(([x,y])=>grid[y][x]===0));
-  near({x:4.5,y:5.2});use();near({x:5.3,y:10.8});use();check('plaque and crank states persist',story.codeKnown&&story.crank);
-  near({x:10.2,y:4.5});use();check('wrong valve order gives non-destructive reset',story.valveStep===0);
-  near({x:11.1,y:11.2});use();near({x:10.2,y:4.5});use();near({x:18.2,y:17.5});use();check('correct 2-1-3 valve sequence opens floodgate',story.valveStep===3);
-  saveSlot(1,true);let tunnelSave=JSON.parse(localStorage.getItem(saveKey(1)));check('tunnel save contains puzzle progress',tunnelSave.chapter===4&&tunnelSave.story.valveStep===3&&tunnelSave.story.crank);loadSlot(1);check('tunnel save resumes puzzle state',chapter===4&&story.valveStep===3&&story.crank);started=false;await wait(80);startTunnelRescue();
-  near({x:20.5,y:5.1});use();await wait(2400);check('survivor rescue checkpoint appears',!!document.getElementById('defendBtn'));
-  document.getElementById('defendBtn').click();check('defense chapter has two enemy waves',chapter===5&&phase===5&&enemies.length===4);saveSlot(1,true);loadSlot(1);check('combat checkpoint restores enemy wave',chapter===5&&phase===5&&enemies.length===4);
-  for(const e of [...enemies])hurtAlien(e,e.hp);check('first wave advances to second',phase===6&&enemies.length===4);
-  for(const e of [...enemies])hurtAlien(e,e.hp);check('second wave opens signal chapter',phase===7&&!!document.getElementById('goSignalBtn'));
-  document.getElementById('goSignalBtn').click();check('signal chapter loads with relays reset',chapter===6&&area==='upper'&&story.relayStep===0);
-  for(const id of [1]){let pts={1:{x:8.7,y:10.5},2:{x:15.2,y:9.2},3:{x:12,y:4.5}};near(pts[id]);use();}
-  check('first relay saves partial puzzle state',story.relayStep===1);saveSlot(1,true);loadSlot(1);check('final-stage save resumes at relay 1/3',chapter===6&&story.relayStep===1);started=false;await wait(80);started=true;lastFrame=performance.now();requestAnimationFrame(loop);for(const id of [3,2]){let pts={2:{x:15.2,y:9.2},3:{x:12,y:4.5}};near(pts[id]);use();}check('relay order restores signal alignment',story.relayStep===3);saveSlot(1,true);check('final stage save records relay progress',JSON.parse(localStorage.getItem(saveKey(1))).story.relayStep===3);
-  near({x:12.5,y:5.6});use();check('antenna completes ending and persists it',story.ended&&document.getElementById('endMenuBtn'));
-  activePlayMs=nextBreakAt-10;started=true;lastFrame=performance.now();loop(lastFrame+30);check('simulated 3-hour active threshold shows reminder',document.getElementById('breakModal').classList.contains('show')&&!started&&nextBreakAt===21600000);
-  let pauseValue=activePlayMs;await wait(120);check('break pause does not accrue active time',activePlayMs===pauseValue);out.textContent=reports.join('\n')+'\nALL TESTS PASSED';
- }catch(e){reports.push('ERROR '+e.stack);out.textContent=reports.join('\n');console.error(e)}}
- setTimeout(run,900);
-}
-
 // Resize crisp pixels by CSS; no smoothing.
 })();
 </script></body></html>
