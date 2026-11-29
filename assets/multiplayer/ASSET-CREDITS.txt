@@ -1,0 +1,5 @@
+Multiplayer demo character firing sprite:
+Top Down Man With Gun - Animated — Piga Software (2021), adapted from Human Topview by E-norm; animated with components from Animated Top Down Zombie by Riley Gombart and muzzle flash from Explosion Animations by Jetrel. OpenGameArt listing identifies the license as CC0. Used for the firing pose only. Source: https://opengameart.org/content/top-down-man-with-gun-animated
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+Walk, jump, death, and weapon-variant poses are drawn procedurally by Fortress Cave's original demo code; the source asset itself does not provide all those animations.

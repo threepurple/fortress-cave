@@ -1,0 +1,12 @@
+{
+  "id": 4,
+  "name": "Ponte Demo 04",
+  "capacity": 10,
+  "teamCapacity": 5,
+  "mode": "Captura da Maleta • Eliminações • Dois Núcleos",
+  "map": "Ponte do Desfiladeiro (mapa original)",
+  "era": "Arena retrô FPS 2.5D",
+  "network": "demo-local-only",
+  "onlinePlayers": false,
+  "description": "Sala simulada no navegador neste aparelho; bots preenchem a partida. Não é servidor online nem conecta jogadores entre aparelhos."
+}
