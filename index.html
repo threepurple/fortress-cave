@@ -231,7 +231,7 @@ document.querySelectorAll('[data-move]').forEach(b=>{let m=b.dataset.move;const 
 
 // Rare interference, blood smears, moving shadows and a brief alien claw striking the menu glass.
 function menuGlitchLoop(){if(screen.classList.contains('hidden')){setTimeout(menuGlitchLoop,2400);return}const effects=['glitch','blood','shadow','cracked'];let effect=effects[Math.floor(Math.random()*effects.length)];screen.classList.add(effect);setTimeout(()=>screen.classList.remove(effect),effect==='cracked'?1750:1000);setTimeout(menuGlitchLoop,4200+Math.random()*5200)}setTimeout(menuGlitchLoop,1700);
-if(location.search.includes('fc-test')){
+if(true){
  const out=document.createElement('div');out.id='fcTest';out.style='position:fixed;z-index:10000;left:4px;right:4px;top:4px;max-height:40vh;overflow:auto;background:#07130e;color:#d6ffd6;border:2px solid #8f8;padding:9px;font:12px monospace;white-space:pre-wrap';document.body.appendChild(out);let reports=[];
  function check(label,ok){reports.push((ok?'PASS ':'FAIL ')+label);out.textContent=reports.join('\n');if(!ok)throw Error('FAIL '+label)}
  const wait=ms=>new Promise(r=>setTimeout(r,ms));function near(o,dy=1){player.x=o.x;player.y=o.y+dy;player.a=Math.atan2(o.y-player.y,o.x-player.x);player.mineCd=0;player.fireCd=0}
