@@ -260,7 +260,7 @@ function launchArena(cfg,net){screen.classList.add('hidden');game.style.display=
 const ac=document.getElementById('arenaCanvas'),ax=ac.getContext('2d');
 // User-provided first-person pistol sprite: idle, firing, and raised/ready poses.
 const pistolView={idle:new Image(),fire:new Image(),ready:new Image()};
-pistolView.idle.src='assets/multiplayer/pistol-idle.png';pistolView.fire.src='assets/multiplayer/pistol-fire.png';pistolView.ready.src='assets/multiplayer/pistol-ready.png';
+pistolView.idle.src='assets/multiplayer/threepurple/pistol-idle.png';pistolView.fire.src='assets/multiplayer/threepurple/pistol-fire.png';pistolView.ready.src='assets/multiplayer/threepurple/pistol-ready.png';
 function drawPistolViewmodel(s){if(!s?.player?.alive||s.player.weapon!==0)return;const now=performance.now(),firing=now<(s.pistolFireUntil||0),img=firing?pistolView.fire:pistolView.idle;if(!img.complete||!img.naturalWidth)return;const h=360,w=h*img.naturalWidth/img.naturalHeight;ax.save();ax.imageSmoothingEnabled=false;const bob=s.player.moving?Math.sin(now*.018)*3:0;ax.drawImage(img,400-w/2,600-h+bob,w,h);ax.restore()}
 
 function rand(a,b){return a+Math.random()*(b-a)}

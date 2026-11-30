@@ -1,0 +1,7 @@
+Three Purple multiplayer assets
+
+The source sheets in source/ were supplied by Misael on 2026-11-30, who identifies them as his own assets for his Three Purple project. Some sheets retain Three Purple and Dola AI marks as provided. Duplicate sheets from the message were stored only once.
+
+The three pistol viewmodel PNGs were extracted from source/pistol-poses-c.jpg by cropping a single first-person pistol pose, removing the cyan background and stray key-color pixels, and preserving the sprite art. They are used only in the experimental multiplayer branch. The original sheets are retained here for provenance and future sprite extraction.
+
+This note records the user's attribution; it does not claim any third-party work as ours. Do not distribute source assets separately from Fortress Cave.
