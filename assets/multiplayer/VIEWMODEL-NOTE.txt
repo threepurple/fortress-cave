@@ -1,0 +1,1 @@
+Multiplayer pistol first-person view sprites extracted and color-keyed from an image Misael provided in chat on 2026-11-30. Poses included: idle, firing, raised/ready. The image is user-supplied; copyright/license status is not independently known. Retained solely for the user's Fortress Cave project.
