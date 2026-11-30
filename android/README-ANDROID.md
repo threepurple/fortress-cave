@@ -11,3 +11,7 @@ Minimum Android: 6.0 (API 23)
 Target Android: API 35
 
 Important testing caveats: WebView storage is separate for the online github.io page and the appassets offline copy. A save made in one does not automatically appear in the other. Debug APKs built on different fresh GitHub runners may have different signing certificates; Android will not install them over each other. Do not uninstall an older build without warning the player that local save data may be deleted.
+
+
+## Camera-turn fix (0.1.6)
+Campaign touch-look now tracks the specific touch identifier that started the drag, and clears it only when that same touch ends/cancels. Extra fingers cannot take over the camera. Abnormal large movement deltas are filtered and camera angles are normalized. The arena uses pointer capture and tracks its controlling pointerId, with matching cancel/lost-capture cleanup. This fix is also in the offline bundle; actual-device validation is still needed.
