@@ -9,3 +9,5 @@ A push to `main` that changes `android/**` starts the GitHub Actions workflow `.
 Application id: `com.threepurple.fortresscave`  
 Minimum Android: 6.0 (API 23)  
 Target Android: API 35
+
+Important testing caveats: WebView storage is separate for the online github.io page and the appassets offline copy. A save made in one does not automatically appear in the other. Debug APKs built on different fresh GitHub runners may have different signing certificates; Android will not install them over each other. Do not uninstall an older build without warning the player that local save data may be deleted.

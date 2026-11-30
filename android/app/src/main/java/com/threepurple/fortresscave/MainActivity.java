@@ -295,7 +295,7 @@ public final class MainActivity extends Activity {
             Bitmap face=error?faceError:finished?faceFront:faceRight;
             if(face!=null){paint.setFilterBitmap(false);float fh=58,fw=fh*face.getWidth()/face.getHeight(),hx=left+(right-left)*progress;hx=Math.max(left,Math.min(right,hx));canvas.drawBitmap(face,null,new RectF(hx-fw/2,y-fh/2-10,hx+fw/2,y+fh/2-10),paint);}
             paint.setTypeface(Typeface.MONOSPACE);paint.setTextSize(10);paint.setColor(Color.rgb(175,184,178));
-            canvas.drawText(error?"O personagem está furioso. Toca para recarregar.":finished?"100% · PRONTO":"CARREGANDO · "+Math.min(99,(int)(progress*100))+"%",center,y+44,paint);
+            canvas.drawText(error?"O personagem está furioso. Toca para recarregar.":finished?"100% · PRONTO":"CARREGANDO…",center,y+44,paint);
             paint.setColor(Color.rgb(130,138,132));canvas.drawText("THREE PURPLE · FORTRESS CAVE",center,h*.91f,paint);
             if(!finished&&!error)postInvalidateDelayed(45);
         }
