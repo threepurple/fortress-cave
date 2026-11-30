@@ -1,0 +1,7 @@
+THREE PURPLE ASSETS — supplied by Misael Zastrow
+
+The original sheets in source/ were provided by Misael on 2026-11-30, who says he made them for his fictional Three Purple company/project and authorizes their use in Fortress Cave.
+
+pistol-idle.png, pistol-fire.png, and pistol-ready.png are campaign viewmodel crops from pistol-poses-c.jpg, with the cyan key background and isolated stray key-color specks removed. The campaign uses these three poses for the starter pistol. The full sheets are retained for future integration of additional weapons and character art.
+
+Do not claim exclusive authorship of any work beyond the user's statement, and do not sell or distribute these files separately from the game.
