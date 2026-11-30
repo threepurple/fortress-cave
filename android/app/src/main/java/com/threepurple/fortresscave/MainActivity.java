@@ -1,19 +1,22 @@
 package com.threepurple.fortresscave;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.MimeTypeMap;
 import android.webkit.WebChromeClient;
-import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import android.app.Activity;
-
 import androidx.webkit.WebViewAssetLoader;
+
+import java.io.IOException;
+import java.io.InputStream;
 
 public final class MainActivity extends Activity {
     private WebView webView;
@@ -28,6 +31,17 @@ public final class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         assetLoader = new WebViewAssetLoader.Builder()
+                // URL /assets/x resolves explicitly to the packaged app asset assets/x.
+                .addPathHandler("/assets/", path -> {
+                    try {
+                        InputStream stream = getAssets().open("assets/" + path);
+                        String extension = MimeTypeMap.getFileExtensionFromUrl(path);
+                        String mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension);
+                        return new WebResourceResponse(mime == null ? "application/octet-stream" : mime, null, stream);
+                    } catch (IOException error) {
+                        return null;
+                    }
+                })
                 .addPathHandler("/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
         webView = new WebView(this);
@@ -47,15 +61,12 @@ public final class MainActivity extends Activity {
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override
-            public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+            public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, android.webkit.WebResourceRequest request) {
                 return assetLoader.shouldInterceptRequest(request.getUrl());
             }
         });
         setContentView(webView);
         webView.loadUrl("https://appassets.androidplatform.net/index.html");
-
-        // Map Android back to the game's own exit/pause controls.
-
     }
 
     @Override
@@ -75,6 +86,7 @@ public final class MainActivity extends Activity {
         if (webView != null) webView.onResume();
     }
 
+    @SuppressWarnings("deprecation")
     private void hideSystemUi() {
         getWindow().getDecorView().setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
