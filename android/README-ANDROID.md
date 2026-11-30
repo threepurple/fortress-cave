@@ -1,0 +1,11 @@
+# Fortress Cave for Android (test APK)
+
+This is a native Android WebView wrapper around the self-contained HTML5 game. The user-provided Three Purple logo is used for the launcher icon. Game HTML, sprites, and textures are packaged locally so the campaign and bot battle can open offline. The LAN battle uses direct WebRTC offer/answer codes and is experimental; it has not yet been verified between two Android devices.
+
+## Build
+
+A push to `main` that changes `android/**` starts the GitHub Actions workflow `.github/workflows/build-android.yml`. It builds a debug APK and uploads it as the `Fortress-Cave-Android-debug` workflow artifact. No signing key is included: this is a test build, not a Play Store release.
+
+Application id: `com.threepurple.fortresscave`  
+Minimum Android: 6.0 (API 23)  
+Target Android: API 35

@@ -1,0 +1,24 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.threepurple.fortresscave'
+    compileSdk 35
+
+    sourceSets {
+        main { assets.srcDirs = ['src/main/assets', '../../assets'] }
+    }
+
+    defaultConfig {
+        applicationId 'com.threepurple.fortresscave'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
