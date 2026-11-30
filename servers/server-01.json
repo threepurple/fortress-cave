@@ -3,11 +3,11 @@
   "name": "Ponte Demo 01",
   "capacity": 10,
   "teamCapacity": 5,
-  "mode": "Captura da Maleta • Eliminações • Dois Núcleos",
+  "mode": "Eliminações · Dois Núcleos · Maleta opcional",
   "map": "Ponte do Desfiladeiro (mapa original)",
-  "era": "Arena retrô FPS 2.5D",
-  "network": "PeerJS WebRTC P2P, room owner is first player",
-  "onlinePlayers": true,
-  "description": "Real online P2P room. First connected player hosts from their browser; max 10 human players. Room stops when host leaves.",
-  "peerId": "fortress-bridge-room-01"
+  "era": "Arena em preparação — render atual 2D/top-down, não FPS",
+  "network": "Servidor Node.js autoritativo via WebSocket",
+  "onlinePlayers": false,
+  "description": "Sala lógica no servidor Node.js. wsEndpoint vazio até que um servidor seja hospedado; os quatro IDs compartilham o mesmo processo, cada sala é isolada.",
+  "wsEndpoint": ""
 }

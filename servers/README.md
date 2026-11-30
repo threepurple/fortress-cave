@@ -1,7 +1,3 @@
-# Fortress Cave bridge multiplayer rooms
+# Four logical multiplayer rooms
 
-These four JSON files configure room names, fixed PeerJS signalling IDs, and a 10-human-player limit. They are **not dedicated server processes**.
-
-The multiplayer demo uses PeerJS/WebRTC. The first player to open a free room runs its match host in that player's browser; up to nine other human players can connect to that host. Match data travels directly over WebRTC after PeerJS Cloud brokers the connection. The host must keep the page open and online; leaving ends the room. WebRTC connections can fail on networks that block peer-to-peer traffic because no TURN relay is configured.
-
-GitHub Pages serves the game files but does not run the match server. A persistent dedicated host would require deploying a separate backend and TURN service.
+The four JSON files define room IDs 1–4 and display/configuration metadata. They are hosted in one Node.js server process, not four independent game services. Every room has capacity 10 total human players (team allocation balances toward five humans and five aliens). `wsEndpoint` is deliberately empty until a real WebSocket host is deployed and configured. These files are not an online listing by themselves; GitHub Pages serves only static data.
