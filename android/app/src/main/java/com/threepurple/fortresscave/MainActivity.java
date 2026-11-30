@@ -44,6 +44,7 @@ public final class MainActivity extends Activity {
     private boolean checkingLatest;
     private boolean onlineChosen;
     private boolean fallbackChosen;
+    private long liveLoadStarted;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -95,7 +96,8 @@ public final class MainActivity extends Activity {
             @Override public void onPageFinished(WebView view, String url) {
                 if (url.startsWith(LIVE_URL)) {
                     onlineChosen = true;
-                    if (loadingView != null) loadingView.finishLoading(true);
+                    liveLoadStarted = System.currentTimeMillis();
+                    waitForWebSplash();
                 } else if (url.startsWith(LOCAL_URL)) {
                     if (fallbackChosen) {
                         if (loadingView != null) loadingView.finishLoading(false);
@@ -128,6 +130,26 @@ public final class MainActivity extends Activity {
         root.addView(loadingView, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
         webView.loadUrl(LOCAL_URL);
+    }
+
+
+    private void waitForWebSplash() {
+        if (webView == null || !onlineChosen) return;
+        webView.evaluateJavascript(
+                "(()=>{const s=document.getElementById('bootSplash');if(s?.classList.contains('boot-failed'))return 'error';if(window.__fcBootReady===true||!s)return 'ready';return 'loading'})()",
+                state -> {
+                    if (!onlineChosen || loadingView == null) return;
+                    if ("\"ready\"".equals(state)) {
+                        loadingView.finishLoading(true);
+                    } else if ("\"error\"".equals(state)) {
+                        loadingView.showError("A versão online encontrou um erro ao carregar. Toca para tentar de novo.");
+                    } else if (System.currentTimeMillis() - liveLoadStarted > 20000) {
+                        loadingView.finishLoading(true);
+                    } else {
+                        handler.postDelayed(this::waitForWebSplash, 250);
+                    }
+                }
+        );
     }
 
     private void checkForLatestGame() {
@@ -223,8 +245,11 @@ public final class MainActivity extends Activity {
                 if (event.getAction() == MotionEvent.ACTION_UP && error) {
                     error = false; finished = false; progress = 0; webProgress = 0;
                     message = "Tentando carregar de novo…";
+                    boolean retryOnline = onlineChosen;
                     fallbackChosen = false; onlineChosen = false; checkingLatest = false;
-                    invalidate(); webView.loadUrl(LOCAL_URL); return true;
+                    invalidate();
+                    webView.loadUrl(retryOnline ? LIVE_URL + "?android-live=" + System.currentTimeMillis() : LOCAL_URL);
+                    return true;
                 }
                 return true;
             });
