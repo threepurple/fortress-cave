@@ -4,7 +4,7 @@
 
 - **Jogar no navegador:** https://threepurple.github.io/fortress-cave/
 - **Informações completas e download:** https://threepurple.github.io/fortress-cave/download.html
-- **Último APK de teste (Android 0.1.6):** https://github.com/threepurple/fortress-cave/releases/download/android-v0.1.6-test/app-debug.apk
+- **Último APK de teste (Android 0.1.7):** https://github.com/threepurple/fortress-cave/releases/download/android-v0.1.7-test/app-debug.apk
 - **Histórico de versões:** https://github.com/threepurple/fortress-cave/releases
 
 ## Correção nesta versão
@@ -17,7 +17,7 @@ O controle de olhar agora acompanha o dedo/pointer que iniciou o arrasto. Toques
 - Ao abrir com internet, o app tenta carregar o conteúdo publicado mais recente; sem conexão, usa a cópia incluída no APK. Atualizações do APK inteiro ainda precisam da confirmação do Android.
 - Saves são locais. A cópia online e a cópia offline podem guardar progresso separado; não há sincronização em nuvem.
 - A batalha local contra bots não precisa de servidor. A conexão LAN entre aparelhos é experimental e ainda não foi confirmada. Não há servidor online dedicado disponível.
-- O APK 0.1.6 foi conferido como pacote; a renderização e o novo controle no aparelho do jogador ainda precisam ser testados.
+- O APK 0.1.7 foi conferido como pacote; a renderização e o novo controle no aparelho do jogador ainda precisam ser testados.
 - APKs debug de testes diferentes podem não ser instalados um por cima do outro. Desinstalar uma versão anterior pode apagar os saves locais.
 
 A página de informações tem a história da campanha, recursos, problemas conhecidos, ideias adiadas, controles e créditos.
