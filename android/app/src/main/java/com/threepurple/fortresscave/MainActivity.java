@@ -233,6 +233,8 @@ public final class MainActivity extends Activity {
                 "Sem internet? O APK ainda inclui uma versão jogável da expedição."};
         private float webProgress;
         private float progress;
+        private float lastDrawnProgress = -1f;
+        private long lastMovedAt = System.currentTimeMillis();
         private boolean finished;
         private boolean error;
         private boolean onlineVersion;
@@ -275,6 +277,8 @@ public final class MainActivity extends Activity {
             float w=getWidth(),h=getHeight(),center=w/2f;
             if (!finished && !error) progress=Math.max(progress,Math.min(.92f,(System.currentTimeMillis()-started)/8500f*.88f));
             progress=Math.max(progress,webProgress);
+            if (progress > lastDrawnProgress + .0001f) { lastDrawnProgress=progress; lastMovedAt=System.currentTimeMillis(); }
+            boolean stopped = finished || System.currentTimeMillis()-lastMovedAt > 500;
             canvas.drawColor(Color.rgb(6,8,10));
             paint.setShader(new android.graphics.RadialGradient(center,h*.36f,Math.max(w,h)*.72f,
                     new int[]{Color.rgb(38,44,43),Color.rgb(6,8,10)},null,android.graphics.Shader.TileMode.CLAMP));
@@ -292,7 +296,7 @@ public final class MainActivity extends Activity {
             paint.setColor(Color.rgb(36,40,39));canvas.drawRoundRect(new RectF(left,y-barHeight/2,right,y+barHeight/2),5,5,paint);
             paint.setColor(error?Color.rgb(184,67,59):Color.rgb(83,193,158));canvas.drawRoundRect(new RectF(left,y-barHeight/2,left+(right-left)*progress,y+barHeight/2),5,5,paint);
             for(int i=1;i<=7;i++){float x=left+(right-left)*Math.max(0,progress-i*.027f),bob=(float)Math.sin(System.currentTimeMillis()/130.0+i)*3;paint.setColor(error?Color.rgb(180,67,60):Color.rgb(106,222,183));canvas.drawCircle(x,y-9+bob,3.5f,paint);}
-            Bitmap face=error?faceError:finished?faceFront:faceRight;
+            Bitmap face=error?faceError:stopped?faceFront:faceRight;
             if(face!=null){paint.setFilterBitmap(false);float fh=58,fw=fh*face.getWidth()/face.getHeight(),hx=left+(right-left)*progress;hx=Math.max(left,Math.min(right,hx));canvas.drawBitmap(face,null,new RectF(hx-fw/2,y-fh/2-10,hx+fw/2,y+fh/2-10),paint);}
             paint.setTypeface(Typeface.MONOSPACE);paint.setTextSize(10);paint.setColor(Color.rgb(175,184,178));
             canvas.drawText(error?"O personagem está furioso. Toca para recarregar.":finished?"100% · PRONTO":"CARREGANDO…",center,y+44,paint);
