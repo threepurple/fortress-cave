@@ -17,10 +17,10 @@ Important testing caveats: WebView storage is separate for the online github.io 
 Campaign touch-look now tracks the specific touch identifier that started the drag, and clears it only when that same touch ends/cancels. Extra fingers cannot take over the camera. Abnormal large movement deltas are filtered and camera angles are normalized. The arena uses pointer capture and tracks its controlling pointerId, with matching cancel/lost-capture cleanup. This fix is also in the offline bundle; actual-device validation is still needed.
 
 
-## Multiplayer paused (0.1.9)
+## Multiplayer paused (0.1.10)
 
 The multiplayer menu entry and battle screen are temporarily disabled for corrections. The launch splash displays “MULTIPLAYER AUSENTE PARA CORREÇÕES” before showing the menu. Only the solo campaign is currently available. Multiplayer will be exposed again only after the related fixes and device testing.
 
 
 ## Annual Sandbox event
-Every November 30 (America/Rio_Branco date), the menu reveals the Sandbox event. It provides every weapon and lets the player place/remove walls in the cave. Event availability is date-gated and hidden on other dates. Campaign state is kept in memory while the player visits Sandbox; leaving it restores the prior campaign state. Sandbox play does not autosave into campaign slots.
+Every November 30 (America/Rio_Branco date), the menu reveals the Sandbox event. It provides every weapon and lets the player place/remove walls in the cave. Event availability is date-gated and hidden on other dates. Campaign state is kept in memory while the player visits Sandbox; leaving it restores the prior campaign state and save-slot availability. Sandbox play does not autosave into campaign slots. Walls can be placed in every open map cell; there is no arbitrary wall-count cap.

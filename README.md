@@ -4,7 +4,7 @@
 
 - **Jogar no navegador:** https://threepurple.github.io/fortress-cave/
 - **Informações completas e download:** https://threepurple.github.io/fortress-cave/download.html
-- **APK de teste (Android 0.1.9):** https://github.com/threepurple/fortress-cave/releases/download/android-v0.1.9-test/app-debug.apk
+- **APK de teste (Android 0.1.10):** https://github.com/threepurple/fortress-cave/releases/download/android-v0.1.10-test/app-debug.apk
 - **Histórico de versões:** https://github.com/threepurple/fortress-cave/releases
 
 ## Estado atual
