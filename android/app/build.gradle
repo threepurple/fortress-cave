@@ -6,17 +6,24 @@ android {
     namespace 'com.threepurple.fortresscave'
     compileSdk 35
 
-    sourceSets {
-        main { assets.srcDirs = ['src/main/assets', '../../assets'] }
-    }
-
     defaultConfig {
         applicationId 'com.threepurple.fortresscave'
         minSdk 23
         targetSdk 35
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 2
+        versionName '0.1.1'
     }
+}
+
+// The game requests resources as assets/... relative to its appassets origin.
+// Package them below app/src/main/assets/assets so WebViewAssetLoader's root
+// handler resolves /assets/... to the exact same path as the web build.
+tasks.register('syncGameAssets', Sync) {
+    from('../../assets')
+    into('src/main/assets/assets')
+}
+tasks.named('preBuild').configure {
+    dependsOn('syncGameAssets')
 }
 
 dependencies {
