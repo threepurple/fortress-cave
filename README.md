@@ -4,12 +4,12 @@
 
 - **Jogar no navegador:** https://threepurple.github.io/fortress-cave/
 - **Informações completas e download:** https://threepurple.github.io/fortress-cave/download.html
-- **APK de teste (Android 0.1.8):** https://github.com/threepurple/fortress-cave/releases/download/android-v0.1.8-test/app-debug.apk
+- **APK de teste (Android 0.1.9):** https://github.com/threepurple/fortress-cave/releases/download/android-v0.1.9-test/app-debug.apk
 - **Histórico de versões:** https://github.com/threepurple/fortress-cave/releases
 
 ## Estado atual
 
-A campanha solo está disponível. O multiplayer / Batalha da Ponte foi temporariamente removido do menu para correções. Antes do menu, o jogo avisa: “MULTIPLAYER AUSENTE PARA CORREÇÕES”.
+A campanha solo está disponível. Todo 30 de novembro surge o evento Sandbox no menu: libera todas as armas e permite colocar e remover paredes. Fora do dia do evento, o botão fica escondido. O multiplayer / Batalha da Ponte foi temporariamente removido do menu para correções. Antes do menu, o jogo avisa: “MULTIPLAYER AUSENTE PARA CORREÇÕES”.
 
 O modo LAN não conseguiu encontrar um endereço de rede nos testes, e o antigo protótipo de servidor online não foi hospedado. O multiplayer só volta depois de novas correções e testes.
 
