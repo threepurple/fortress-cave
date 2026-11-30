@@ -1,6 +1,6 @@
 # Fortress Cave for Android (test APK)
 
-This is a native Android WebView wrapper around the HTML5 game. At launch it checks the current public game page and uses the newest published game content automatically when online; if offline or the update page is unavailable, it opens the full bundled game/assets as fallback. The splash screen shows loading tips and a progress snake using the Three Purple character face. App package updates (the APK itself) still require Android installation confirmation. The user-provided Three Purple logo is used for the launcher icon. Game HTML, sprites, and textures are packaged locally so the campaign and bot battle can open offline. The LAN battle uses direct WebRTC offer/answer codes and is experimental; it has not yet been verified between two Android devices.
+This is a native Android WebView wrapper around the HTML5 game. At launch it checks the current public game page and uses the newest published game content automatically when online; if offline or the update page is unavailable, it opens the full bundled game/assets as fallback. The splash screen shows loading tips and a progress snake using the Three Purple character face. App package updates (the APK itself) still require Android installation confirmation. The user-provided Three Purple logo is used for the launcher icon. Game HTML, sprites, and textures are packaged locally so the solo campaign can open offline. Multiplayer (Bridge Battle and LAN entry points) is temporarily removed from the menu for corrections; the splash screen displays “MULTIPLAYER AUSENTE PARA CORREÇÕES” before the menu. The previous LAN and online-server tests did not yield a confirmed playable connection, so multiplayer remains unavailable until fixes and device testing are complete.
 
 ## Build
 
@@ -15,3 +15,8 @@ Important testing caveats: WebView storage is separate for the online github.io 
 
 ## Camera-turn fix (0.1.6)
 Campaign touch-look now tracks the specific touch identifier that started the drag, and clears it only when that same touch ends/cancels. Extra fingers cannot take over the camera. Abnormal large movement deltas are filtered and camera angles are normalized. The arena uses pointer capture and tracks its controlling pointerId, with matching cancel/lost-capture cleanup. This fix is also in the offline bundle; actual-device validation is still needed.
+
+
+## Multiplayer paused (0.1.8)
+
+The multiplayer menu entry and battle screen are temporarily disabled for corrections. The launch splash displays “MULTIPLAYER AUSENTE PARA CORREÇÕES” before showing the menu. Only the solo campaign is currently available. Multiplayer will be exposed again only after the related fixes and device testing.

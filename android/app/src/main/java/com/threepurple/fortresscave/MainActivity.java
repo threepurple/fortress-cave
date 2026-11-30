@@ -228,7 +228,7 @@ public final class MainActivity extends Activity {
         private final Bitmap faceFront = loadAsset("assets/threepurple/boot-head-front.png");
         private final Bitmap faceError = loadAsset("assets/threepurple/boot-head-error.png");
         private final String[] tips = {"Dica: melhore o equipamento na forja antes de avançar.",
-                "A ponte tem batalha local contra bots e salas LAN experimentais.",
+                "Multiplayer ausente para correções. A campanha solo continua disponível.",
                 "Se houver internet, o jogo procura a versão mais recente ao abrir.",
                 "Sem internet? O APK ainda inclui uma versão jogável da expedição."};
         private float webProgress;
@@ -289,7 +289,7 @@ public final class MainActivity extends Activity {
             canvas.drawText("FORTRESS CAVE",center,logoY+logoSize+36,paint);
             paint.setTypeface(Typeface.MONOSPACE);paint.setTextSize(11);paint.setColor(Color.rgb(190,198,190));
             String tip=tips[(int)((System.currentTimeMillis()-started)/2300%tips.length)];canvas.drawText(tip,center,h*.43f,paint);
-            paint.setColor(Color.rgb(220,202,150));canvas.drawText(onlineVersion?"Conteúdo mais recente carregado":"Campanha · Arena 3D · LAN experimental",center,h*.43f+22,paint);
+            paint.setColor(Color.rgb(220,202,150));canvas.drawText(onlineVersion?"Conteúdo mais recente carregado":"Campanha solo · multiplayer em correção",center,h*.43f+22,paint);
             paint.setTypeface(Typeface.create("monospace",Typeface.BOLD));paint.setTextSize(11);paint.setColor(error?Color.rgb(240,105,97):Color.rgb(128,224,195));
             canvas.drawText(error?"ERRO · TOQUE PARA TENTAR DE NOVO":message.toUpperCase(),center,h*.57f,paint);
             float left=w*.12f,right=w*.88f,y=h*.72f,barHeight=7;
