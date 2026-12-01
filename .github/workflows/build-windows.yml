@@ -28,13 +28,16 @@ jobs:
         shell: pwsh
         env:
           APP_VERSION: ${{ inputs.version }}
-        run: npm --prefix windows pkg set version=$env:APP_VERSION
+        working-directory: windows
+        run: npm pkg set version=$env:APP_VERSION
 
       - name: Install build dependencies
-        run: npm --prefix windows install --no-audit --no-fund
+        working-directory: windows
+        run: npm install --no-audit --no-fund --verbose
 
       - name: Create Windows installer and auto-update manifest
-        run: npm --prefix windows run dist:win
+        working-directory: windows
+        run: npm run dist:win
 
       - name: Publish installer and updater files to GitHub Releases
         shell: pwsh
