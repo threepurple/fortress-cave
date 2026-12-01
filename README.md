@@ -4,7 +4,7 @@
 
 - **Jogar no navegador:** https://threepurple.github.io/fortress-cave/
 - **Informações e downloads:** https://threepurple.github.io/fortress-cave/download.html
-- **Instalador de teste Windows 64-bit 0.1.13:** https://github.com/threepurple/fortress-cave/releases/download/windows-v0.1.13-test/Fortress-Cave-Setup-0.1.13.exe
+- **Launcher de teste Windows 64-bit 0.1.14:** https://github.com/threepurple/fortress-cave/releases/download/windows-v0.1.14-test/Fortress-Cave-Setup-0.1.14.exe
 - **APK de teste (Android 0.1.13):** https://github.com/threepurple/fortress-cave/releases/download/android-v0.1.13-test/app-debug.apk
 - **Histórico de versões:** https://github.com/threepurple/fortress-cave/releases
 
@@ -16,11 +16,11 @@ O modo LAN não conseguiu encontrar um endereço de rede nos testes, e o antigo 
 
 ## Windows
 
-- Instalador de teste x64: baixe o `.exe`, abra-o, escolha a pasta se quiser e conclua a instalação. O jogo pode abrir ao terminar e também fica no Menu Iniciar/área de trabalho.
-- Com internet, o app abre o jogo online mais recente; offline, usa a cópia incluída no instalador.
-- O aplicativo procura atualizações automaticamente ao iniciar, baixa em segundo plano e pede reinício quando fica pronto; também há `Jogo → Verificar atualizações`.
-- Instalador sem certificado comercial: o Windows pode avisar que o publicador é desconhecido. Baixe apenas pela página oficial e peça a um responsável para conferir. Não desative o antivírus.
-- Saves são locais à instalação Windows e não se misturam automaticamente com navegador ou Android.
+- O instalador x64 0.1.14 instala só o launcher; na primeira abertura ele baixa o pacote do jogo separado e inicia a campanha.
+- Ao abrir, o launcher confere versões publicadas e baixa apenas os arquivos do jogo quando há uma versão nova; offline, inicia a última cópia instalada.
+- O launcher também atualiza a si próprio separadamente e pergunta antes de reiniciar para concluir.
+- Instalador de teste sem certificado comercial: o Windows pode avisar que o publicador é desconhecido. Baixe apenas pela página oficial, peça a um responsável para conferir e não desative o antivírus.
+- Os saves ficam na instalação local do launcher e não se misturam automaticamente com navegador ou Android.
 
 ## Android
 

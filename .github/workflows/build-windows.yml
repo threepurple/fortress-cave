@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version to package (for example 0.1.13)
+        description: Launcher release version (for example 0.1.14)
         required: true
-        default: 0.1.13
+        default: 0.1.14
         type: string
 
 permissions:
@@ -35,11 +35,19 @@ jobs:
         working-directory: windows
         run: npm install --no-audit --no-fund --verbose
 
-      - name: Create Windows installer and auto-update manifest
+      - name: Create separate game update package
+        shell: pwsh
+        env:
+          APP_VERSION: ${{ inputs.version }}
+        run: |
+          New-Item -ItemType Directory -Force windows/dist-game | Out-Null
+          Compress-Archive -Path index.html, assets -DestinationPath "windows/dist-game/Fortress-Cave-Game-$env:APP_VERSION.zip" -CompressionLevel Optimal -Force
+
+      - name: Create Windows launcher installer and auto-update manifest
         working-directory: windows
         run: npm run dist:win
 
-      - name: Publish installer and updater files to GitHub Releases
+      - name: Publish launcher installer and separate game package to GitHub Releases
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,8 +60,9 @@ jobs:
             gh release create $tag --repo $env:GH_REPO --title "Fortress Cave Windows $env:APP_VERSION" --notes-file windows/RELEASE-NOTES.md --prerelease
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
-          Get-ChildItem windows/dist -File | ForEach-Object {
-            gh release upload $tag $_.FullName --repo $env:GH_REPO --clobber
+          $files = @(Get-ChildItem windows/dist -File) + @(Get-ChildItem windows/dist-game -File)
+          foreach ($file in $files) {
+            gh release upload $tag $file.FullName --repo $env:GH_REPO --clobber
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
 
@@ -61,6 +70,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Fortress-Cave-Windows-${{ inputs.version }}
-          path: windows/dist/*
+          path: |
+            windows/dist/*
+            windows/dist-game/*
           if-no-files-found: error
           retention-days: 30

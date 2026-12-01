@@ -1,6 +1,6 @@
 {
   "name": "fortress-cave-windows",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "private": true,
   "description": "Fortress Cave — versão instalável para Windows",
   "author": "Three Purple",
@@ -11,7 +11,8 @@
     "dist:win": "electron-builder --win nsis --x64 --publish never"
   },
   "dependencies": {
-    "electron-updater": "^6.8.11"
+    "electron-updater": "^6.8.11",
+    "extract-zip": "^2.0.1"
   },
   "devDependencies": {
     "electron": "^45.5.0",
@@ -26,18 +27,9 @@
     },
     "files": [
       "main.cjs",
+      "preload.cjs",
       "package.json",
       "assets/app.ico"
-    ],
-    "extraResources": [
-      {
-        "from": "../index.html",
-        "to": "game/index.html"
-      },
-      {
-        "from": "../assets",
-        "to": "game/assets"
-      }
     ],
     "win": {
       "icon": "assets/app.ico",
