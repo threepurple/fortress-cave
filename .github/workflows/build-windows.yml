@@ -1,0 +1,63 @@
+name: Build Fortress Cave for Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to package (for example 0.1.13)
+        required: true
+        default: 0.1.13
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Get source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set package version
+        shell: pwsh
+        env:
+          APP_VERSION: ${{ inputs.version }}
+        run: npm --prefix windows pkg set version=$env:APP_VERSION
+
+      - name: Install build dependencies
+        run: npm --prefix windows install --no-audit --no-fund
+
+      - name: Create Windows installer and auto-update manifest
+        run: npm --prefix windows run dist:win
+
+      - name: Publish installer and updater files to GitHub Releases
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_VERSION: ${{ inputs.version }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          $tag = "windows-v$env:APP_VERSION-test"
+          gh release view $tag --repo $env:GH_REPO 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --repo $env:GH_REPO --title "Fortress Cave Windows $env:APP_VERSION" --notes-file windows/RELEASE-NOTES.md --prerelease
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          Get-ChildItem windows/dist -File | ForEach-Object {
+            gh release upload $tag $_.FullName --repo $env:GH_REPO --clobber
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Keep installer as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fortress-Cave-Windows-${{ inputs.version }}
+          path: windows/dist/*
+          if-no-files-found: error
+          retention-days: 30
