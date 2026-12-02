@@ -1,6 +1,6 @@
 {
   "name": "fortress-cave-windows",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "private": true,
   "description": "Three Purple — biblioteca de jogos para Windows",
   "author": "Three Purple",
@@ -31,7 +31,8 @@
       "package.json",
       "assets/app.ico",
       "assets/fortress-cover.png",
-      "assets/battle-draw-cover.jpg"
+      "assets/battle-draw-cover.jpg",
+      "assets/threepurple-logo.png"
     ],
     "win": {
       "icon": "assets/app.ico",

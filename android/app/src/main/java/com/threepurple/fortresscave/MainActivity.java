@@ -8,6 +8,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
@@ -24,6 +25,11 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
 
 import androidx.webkit.WebViewAssetLoader;
 
@@ -40,6 +46,11 @@ public final class MainActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private WebView webView;
     private LoadingView loadingView;
+    private FrameLayout appRoot;
+    private FrameLayout libraryHost;
+    private boolean gameActive;
+    private boolean gameLoaded;
+    private boolean battleDetailShowing;
     private WebViewAssetLoader assetLoader;
     private boolean checkingLatest;
     private boolean onlineChosen;
@@ -123,15 +134,230 @@ public final class MainActivity extends Activity {
             }
         });
 
-        FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(Color.rgb(5, 7, 9));
-        root.addView(webView, new FrameLayout.LayoutParams(-1, -1));
+        appRoot = new FrameLayout(this);
+        appRoot.setBackgroundColor(Color.rgb(5, 7, 9));
+        webView.setVisibility(View.GONE);
+        appRoot.addView(webView, new FrameLayout.LayoutParams(-1, -1));
         loadingView = new LoadingView();
-        root.addView(loadingView, new FrameLayout.LayoutParams(-1, -1));
-        setContentView(root);
-        webView.loadUrl(LOCAL_URL);
+        loadingView.setVisibility(View.GONE);
+        appRoot.addView(loadingView, new FrameLayout.LayoutParams(-1, -1));
+        libraryHost = new FrameLayout(this);
+        libraryHost.setBackgroundColor(Color.rgb(15, 18, 22));
+        libraryHost.addView(buildLibraryView(), new FrameLayout.LayoutParams(-1, -1));
+        appRoot.addView(libraryHost, new FrameLayout.LayoutParams(-1, -1));
+        setContentView(appRoot);
     }
 
+
+    private int dp(float value) { return (int) (value * getResources().getDisplayMetrics().density + 0.5f); }
+
+    private GradientDrawable panel(int color, int stroke) {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(color);
+        shape.setCornerRadius(dp(14));
+        if (stroke != 0) shape.setStroke(dp(1), stroke);
+        return shape;
+    }
+
+    private TextView label(String value, float size, int color, boolean bold) {
+        TextView text = new TextView(this);
+        text.setText(value);
+        text.setTextSize(size);
+        text.setTextColor(color);
+        text.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        text.setTypeface(bold ? Typeface.create("sans-serif", Typeface.BOLD) : Typeface.create("sans-serif", Typeface.NORMAL));
+        return text;
+    }
+
+    private void addGap(LinearLayout parent, int height) {
+        View gap = new View(this);
+        parent.addView(gap, new LinearLayout.LayoutParams(1, dp(height)));
+    }
+
+    private Bitmap launcherImage(String name) {
+        try (InputStream input = getAssets().open("launcher/" + name)) { return BitmapFactory.decodeStream(input); }
+        catch (Exception ignored) { return null; }
+    }
+
+    private View buildLibraryView() {
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setBackgroundColor(Color.rgb(15, 18, 22));
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setPadding(dp(20), dp(18), dp(20), dp(28));
+        scroll.addView(page, new ScrollView.LayoutParams(-1, -2));
+
+        LinearLayout brand = new LinearLayout(this);
+        brand.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        brand.setOrientation(LinearLayout.HORIZONTAL);
+        ImageView logo = new ImageView(this);
+        Bitmap mark = launcherImage("threepurple-logo.png");
+        if (mark != null) logo.setImageBitmap(mark);
+        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        brand.addView(logo, new LinearLayout.LayoutParams(dp(56), dp(56)));
+        LinearLayout wordmark = new LinearLayout(this);
+        wordmark.setOrientation(LinearLayout.VERTICAL);
+        wordmark.setPadding(dp(12), 0, 0, 0);
+        TextView brandName = label("THREE PURPLE", 16, Color.rgb(224, 185, 255), true);
+        brandName.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        wordmark.addView(brandName);
+        TextView brandSub = label("BIBLIOTECA DE JOGOS", 10, Color.rgb(154, 164, 171), true);
+        wordmark.addView(brandSub);
+        brand.addView(wordmark, new LinearLayout.LayoutParams(0, -2, 1));
+        page.addView(brand);
+
+        addGap(page, 24);
+        TextView heading = label("Tua biblioteca", 25, Color.rgb(245, 241, 232), true);
+        page.addView(heading);
+        TextView subtitle = label("Os jogos da Three Purple, num só lugar.", 13, Color.rgb(161, 170, 174), false);
+        page.addView(subtitle);
+        addGap(page, 18);
+
+        LinearLayout featured = new LinearLayout(this);
+        featured.setOrientation(LinearLayout.VERTICAL);
+        featured.setPadding(dp(18), dp(18), dp(18), dp(17));
+        featured.setBackground(panel(Color.rgb(28, 32, 37), Color.rgb(88, 77, 107)));
+        TextView featuredTag = label("DESTAQUE · CAMPANHA SOLO", 10, Color.rgb(229, 193, 112), true);
+        featuredTag.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        featured.addView(featuredTag);
+        addGap(featured, 6);
+        TextView featuredTitle = label("FORTRESS CAVE", 22, Color.rgb(245, 235, 210), true);
+        featuredTitle.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        featured.addView(featuredTitle);
+        TextView featuredText = label("Sobrevive, fortalece o posto e segue o sinal.", 12, Color.rgb(193, 199, 198), false);
+        featured.addView(featuredText);
+        addGap(featured, 14);
+        Button playFeatured = new Button(this);
+        playFeatured.setText("▶  JOGAR FORTRESS CAVE");
+        playFeatured.setTextColor(Color.rgb(23, 20, 17));
+        playFeatured.setTextSize(12);
+        playFeatured.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        playFeatured.setBackground(panel(Color.rgb(218, 169, 83), 0));
+        featured.addView(playFeatured, new LinearLayout.LayoutParams(-1, dp(48)));
+        playFeatured.setOnClickListener(v -> launchFortress());
+        page.addView(featured, new LinearLayout.LayoutParams(-1, -2));
+
+        addGap(page, 23);
+        TextView allGames = label("Todos os jogos", 18, Color.rgb(240, 239, 230), true);
+        page.addView(allGames);
+        addGap(page, 10);
+        page.addView(gameCard("Fortress Cave", "FPS retrô · exploração · campanha solo", "fortress-cover.png", "DISPONÍVEL", false,
+                this::launchFortress));
+        addGap(page, 12);
+        page.addView(gameCard("Battle draw: ww2", "Fuga pelos telhados de Berlim em um mundo cartoon.", "battle-draw-cover.jpg", "EM BREVE · COMING SOON", true,
+                this::showBattleDetails));
+        addGap(page, 18);
+        TextView footer = label("Fortress Cave atualiza pelo launcher. Battle draw: ww2 está em desenvolvimento.", 11, Color.rgb(129, 140, 145), false);
+        page.addView(footer);
+        return scroll;
+    }
+
+    private View gameCard(String title, String summary, String artName, String state, boolean soon, Runnable onClick) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(12), dp(12), dp(12), dp(12));
+        card.setBackground(panel(Color.rgb(26, 30, 34), Color.rgb(53, 60, 65)));
+        ImageView cover = new ImageView(this);
+        Bitmap art = launcherImage(artName);
+        if (art != null) cover.setImageBitmap(art);
+        cover.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        cover.setBackground(panel(Color.rgb(38, 43, 50), 0));
+        card.addView(cover, new LinearLayout.LayoutParams(-1, dp(148)));
+        addGap(card, 10);
+        TextView name = label(title, 16, Color.rgb(245, 241, 232), true);
+        card.addView(name);
+        addGap(card, 3);
+        TextView description = label(summary, 12, Color.rgb(162, 171, 174), false);
+        card.addView(description);
+        addGap(card, 11);
+        LinearLayout bottom = new LinearLayout(this);
+        bottom.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        TextView badge = label(state, 10, soon ? Color.rgb(255, 204, 119) : Color.rgb(150, 222, 174), true);
+        badge.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        bottom.addView(badge, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView arrow = label(soon ? "›" : "▶", 19, Color.rgb(227, 194, 116), true);
+        arrow.setGravity(android.view.Gravity.CENTER);
+        bottom.addView(arrow, new LinearLayout.LayoutParams(dp(34), dp(32)));
+        card.addView(bottom);
+        card.setOnClickListener(v -> onClick.run());
+        card.setFocusable(true);
+        return card;
+    }
+
+    private void showBattleDetails() {
+        if (libraryHost == null) return;
+        battleDetailShowing = true;
+        libraryHost.removeAllViews();
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setBackgroundColor(Color.rgb(15, 18, 22));
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setPadding(dp(20), dp(18), dp(20), dp(26));
+        scroll.addView(page, new ScrollView.LayoutParams(-1, -2));
+        Button back = new Button(this);
+        back.setText("←  BIBLIOTECA");
+        back.setTextColor(Color.rgb(232, 228, 218));
+        back.setTextSize(11);
+        back.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        back.setBackground(panel(Color.rgb(36, 42, 47), Color.rgb(75, 82, 86)));
+        page.addView(back, new LinearLayout.LayoutParams(-2, dp(43)));
+        back.setOnClickListener(v -> showLibrary());
+        addGap(page, 18);
+        ImageView poster = new ImageView(this);
+        Bitmap art = launcherImage("battle-draw-cover.jpg");
+        if (art != null) poster.setImageBitmap(art);
+        poster.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        page.addView(poster, new LinearLayout.LayoutParams(-1, dp(215)));
+        addGap(page, 17);
+        TextView eyebrow = label("THREE PURPLE · NOVO PROJETO", 10, Color.rgb(222, 183, 109), true);
+        eyebrow.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        page.addView(eyebrow);
+        TextView title = label("Battle draw: ww2", 27, Color.rgb(246, 212, 139), true);
+        title.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        page.addView(title);
+        TextView soon = label("EM BREVE · COMING SOON", 12, Color.rgb(255, 199, 112), true);
+        soon.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        page.addView(soon);
+        addGap(page, 14);
+        TextView description = label("Uma aventura 2D lateral na Berlim da Segunda Guerra, num mundo cartoon. Escapa da casa, atravessa o beco e foge pelos telhados enquanto os guardas te perseguem. Pula entre prédios e luta com socos, dash e uppercut.", 14, Color.rgb(196, 204, 200), false);
+        description.setLineSpacing(dp(4), 1f);
+        page.addView(description);
+        addGap(page, 12);
+        TextView note = label("Em desenvolvimento. Os sprites finais vão ser desenhados por Misael e integrados depois.", 12, Color.rgb(145, 156, 159), false);
+        note.setLineSpacing(dp(3), 1f);
+        page.addView(note);
+        libraryHost.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    private void launchFortress() {
+        if (appRoot == null || webView == null) return;
+        gameActive = true;
+        battleDetailShowing = false;
+        libraryHost.setVisibility(View.GONE);
+        webView.setVisibility(View.VISIBLE);
+        if (gameLoaded) {
+            if (loadingView != null) loadingView.setVisibility(View.GONE);
+            webView.onResume();
+            return;
+        }
+        if (loadingView != null) loadingView.setVisibility(View.VISIBLE);
+        webView.loadUrl(LOCAL_URL);
+        gameLoaded = true;
+    }
+
+    private void showLibrary() {
+        gameActive = false;
+        battleDetailShowing = false;
+        if (webView != null) { webView.onPause(); webView.setVisibility(View.GONE); }
+        if (loadingView != null) loadingView.setVisibility(View.GONE);
+        if (libraryHost != null) {
+            libraryHost.removeAllViews();
+            libraryHost.addView(buildLibraryView(), new FrameLayout.LayoutParams(-1, -1));
+            libraryHost.setVisibility(View.VISIBLE);
+        }
+    }
 
     private void waitForWebSplash() {
         if (webView == null || !onlineChosen) return;
@@ -197,11 +423,11 @@ public final class MainActivity extends Activity {
 
     @Override @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        if (webView == null) { finish(); return; }
-        webView.evaluateJavascript(
-                "(()=>{const a=document.getElementById('arenaMode');if(a&&a.classList.contains('show')){document.getElementById('leaveArena')?.click();return true}const p=document.getElementById('pauseBtn');if(p){p.click();return true}return false})()",
-                value -> { if ("false".equals(value)) finish(); }
-        );
+        if (!gameActive) {
+            if (battleDetailShowing) showLibrary(); else super.onBackPressed();
+            return;
+        }
+        showLibrary();
     }
 
     @Override protected void onResume() {
@@ -257,7 +483,7 @@ public final class MainActivity extends Activity {
             });
         }
         private Bitmap decodeLogo() {
-            try { return BitmapFactory.decodeStream(getAssets().open("assets/threepurple/splash-logo.png")); }
+            try { return BitmapFactory.decodeStream(getAssets().open("launcher/threepurple-logo.png")); }
             catch (Exception ignored) { return BitmapFactory.decodeResource(getResources(), R.drawable.ic_launcher_foreground); }
         }
         private Bitmap loadAsset(String path) {

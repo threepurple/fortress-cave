@@ -8,3 +8,6 @@ Do not claim exclusive authorship of any work beyond the user's statement, and d
 
 
 Boot screen assets added 2026-11-30: boot-head-right.png, boot-head-front.png, and boot-head-error.png were cropped from the face sheet supplied by Misael, who identifies these as his own Three Purple artwork. Cyan/blue key backgrounds were removed. The loading screen uses the right-facing portrait while the progress snake moves, the frontal portrait when it stops, and the angry bloodied portrait on an asset/loading error. splash-logo.png was supplied by the user. Source sheet retained at source/boot-face-sheet.jpg.
+
+
+Launcher identity (2026-12): `launcher-logo.png` is the creator-provided Three Purple purple pixel emblem. It is used in the PC and Android launcher app icons and library headers. The icon assets in `windows/assets` and `android/app/src/main` are padded/size-adapted copies of this same art.

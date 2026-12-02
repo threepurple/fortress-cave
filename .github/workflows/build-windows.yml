@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Launcher release version (for example 0.1.15)
+        description: Launcher release version (for example 0.1.16)
         required: true
-        default: 0.1.15
+        default: 0.1.16
         type: string
 
 permissions:

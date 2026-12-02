@@ -1,10 +1,10 @@
-# Fortress Cave for Android (test APK)
+# Three Purple Launcher for Android (test APK)
 
-This is a native Android WebView wrapper around the HTML5 game. At launch it checks the current public game page and uses the newest published game content automatically when online; if offline or the update page is unavailable, it opens the full bundled game/assets as fallback. The splash screen shows loading tips and a progress snake using the Three Purple character face. App package updates (the APK itself) still require Android installation confirmation. The user-provided Three Purple logo is used for the launcher icon. Game HTML, sprites, and textures are packaged locally so the solo campaign can open offline. Multiplayer (Bridge Battle and LAN entry points) is temporarily removed from the menu for corrections; the splash screen displays “MULTIPLAYER AUSENTE PARA CORREÇÕES” before the menu. The previous LAN and online-server tests did not yield a confirmed playable connection, so multiplayer remains unavailable until fixes and device testing are complete.
+This is the Android library for Three Purple games. It uses the creator-provided purple pixel emblem in the app icon and in the library header. Its cards open Fortress Cave or a Battle draw: ww2 project page marked “Em breve / Coming soon”. Starting Fortress Cave loads the latest public game content when online, or the full bundled HTML/assets when offline. The online and bundled game saves remain separate. APK installation updates still require confirmation on Android. Multiplayer (Bridge Battle and LAN entry points) is temporarily removed from the menu for corrections; the splash screen displays “MULTIPLAYER AUSENTE PARA CORREÇÕES” before the menu. The previous LAN and online-server tests did not yield a confirmed playable connection, so multiplayer remains unavailable until fixes and device testing are complete.
 
 ## Build
 
-A push to `main` that changes `android/**` starts the GitHub Actions workflow `.github/workflows/build-android.yml`. It builds a debug APK and uploads it as the `Fortress-Cave-Android-debug` workflow artifact. No signing key is included: this is a test build, not a Play Store release.
+A push to `main` that changes `android/**` starts `.github/workflows/build-android.yml`. It builds a debug APK named Three Purple Launcher for Android and publishes it as a test release. No signing key is included: this is not a Play Store release.
 
 Application id: `com.threepurple.fortresscave`  
 Minimum Android: 6.0 (API 23)  
@@ -16,6 +16,10 @@ Important testing caveats: WebView storage is separate for the online github.io 
 ## Camera-turn fix (0.1.6)
 Campaign touch-look now tracks the specific touch identifier that started the drag, and clears it only when that same touch ends/cancels. Extra fingers cannot take over the camera. Abnormal large movement deltas are filtered and camera angles are normalized. The arena uses pointer capture and tracks its controlling pointerId, with matching cancel/lost-capture cleanup. This fix is also in the offline bundle; actual-device validation is still needed.
 
+
+## Three Purple mobile game library (0.1.14)
+
+On launch, the app opens a mobile-friendly game library. Fortress Cave is playable from its card, while Battle draw: ww2 opens a card marked “Em breve / Coming soon”. The Three Purple pixel logo provided by the creator appears in the app icon and launcher header. Hardware Back from the game returns to the library.
 
 ## Multiplayer paused (0.1.13)
 

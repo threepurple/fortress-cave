@@ -14,10 +14,10 @@ O pacote do jogo instalado fica sob a pasta de dados do usuário Electron em `ga
 
 ## Build e publicação
 
-O workflow `.github/workflows/build-windows.yml` roda em `windows-latest`; inicia manualmente com uma versão de launcher, por exemplo `0.1.15`. Publica:
+O workflow `.github/workflows/build-windows.yml` roda em `windows-latest`; inicia manualmente com uma versão de launcher, por exemplo `0.1.16`. Publica:
 
-- `Three-Purple-Launcher-Setup-0.1.15.exe`, `.blockmap` e `latest.yml` para atualizar a biblioteca;
-- `Fortress-Cave-Game-0.1.15.zip` para atualizar o jogo separadamente.
+- `Three-Purple-Launcher-Setup-0.1.16.exe`, `.blockmap` e `latest.yml` para atualizar a biblioteca;
+- `Fortress-Cave-Game-0.1.16.zip` para atualizar o jogo separadamente.
 
 O launcher procura pacotes com nomes `Fortress-Cave-Game-X.Y.Z.zip` em releases `windows-vX.Y.Z-test`. Preserve os dois assets numa release de launcher para continuar atualizações futuras.
 

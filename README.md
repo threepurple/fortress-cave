@@ -4,9 +4,11 @@
 
 - **Jogar no navegador:** https://threepurple.github.io/fortress-cave/
 - **Informações e downloads:** https://threepurple.github.io/fortress-cave/download.html
+- **Launcher mobile Android 0.1.14 (teste):** https://github.com/threepurple/fortress-cave/releases/download/android-v0.1.14-test/app-debug.apk
 - **Battle draw: ww2 (repositório e protótipo):** https://github.com/threepurple/battle-draw-ww2 — página jogável: https://threepurple.github.io/battle-draw-ww2/
-- **Biblioteca Three Purple para Windows 64-bit 0.1.15:** https://github.com/threepurple/fortress-cave/releases/download/windows-v0.1.15-test/Three-Purple-Launcher-Setup-0.1.15.exe
-- **APK de teste (Android 0.1.13):** https://github.com/threepurple/fortress-cave/releases/download/android-v0.1.13-test/app-debug.apk
+- **Biblioteca Three Purple para Windows 64-bit 0.1.16:** https://github.com/threepurple/fortress-cave/releases/download/windows-v0.1.16-test/Three-Purple-Launcher-Setup-0.1.16.exe
+- **Biblioteca Three Purple para Android 0.1.14 (APK de teste):** https://github.com/threepurple/fortress-cave/releases/download/android-v0.1.14-test/app-debug.apk
+- **APK Android anterior (0.1.13):** https://github.com/threepurple/fortress-cave/releases/download/android-v0.1.13-test/app-debug.apk (não inclui a biblioteca móvel nova)
 - **Histórico de versões:** https://github.com/threepurple/fortress-cave/releases
 
 ## Estado atual
@@ -17,7 +19,7 @@ O modo LAN não conseguiu encontrar um endereço de rede nos testes, e o antigo 
 
 ## Biblioteca Three Purple
 
-- O launcher Windows 0.1.15 mostra os jogos como cartões clicáveis. Fortress Cave abre por ali; Battle draw: ww2 mostra seu cartão “Em breve / Coming soon”.
+- O launcher Windows 0.1.16 e o APK Android 0.1.14 mostram os jogos como cartões clicáveis e usam a logo pixelada roxa no ícone e no cabeçalho. Fortress Cave abre por ali; Battle draw: ww2 abre seu cartão “Em breve / Coming soon”.
 - **Battle draw: ww2 tem repositório próprio:** https://github.com/threepurple/battle-draw-ww2 — inclui um protótipo jogável 2D de fuga e luta pelos telhados de Berlim.
 - O instalador põe só a biblioteca. Ao jogar Fortress Cave, o launcher baixa/atualiza o pacote do jogo separado; sem internet, abre a cópia local existente.
 - A biblioteca também atualiza a si própria e pergunta antes de reiniciar para concluir.
@@ -26,7 +28,7 @@ O modo LAN não conseguiu encontrar um endereço de rede nos testes, e o antigo 
 
 ## Android
 
-- O APK é uma compilação debug de teste, não está na Play Store. Android 6.0+ é requisito técnico.
+- O APK é uma compilação debug de teste, não está na Play Store. Android 6.0+ é requisito técnico. Ao abrir, mostra a biblioteca móvel, usa a logo Three Purple e permite voltar do Fortress Cave para a biblioteca pelo botão Voltar do Android.
 - Com internet, o app tenta carregar o conteúdo mais recente; sem conexão, usa a cópia incluída no APK. Atualizações do pacote APK continuam exigindo confirmação do Android.
 - Saves são locais e as cópias online/offline podem guardar progresso separado. Desinstalar uma versão anterior pode apagar saves locais.
 - APKs debug podem não instalar por cima uns dos outros devido a assinaturas diferentes.
