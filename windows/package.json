@@ -1,8 +1,8 @@
 {
   "name": "fortress-cave-windows",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "private": true,
-  "description": "Fortress Cave — versão instalável para Windows",
+  "description": "Three Purple — biblioteca de jogos para Windows",
   "author": "Three Purple",
   "main": "main.cjs",
   "license": "UNLICENSED",
@@ -20,7 +20,7 @@
   },
   "build": {
     "appId": "com.threepurple.fortresscave",
-    "productName": "Fortress Cave",
+    "productName": "Three Purple Launcher",
     "directories": {
       "output": "dist",
       "buildResources": "assets"
@@ -29,7 +29,9 @@
       "main.cjs",
       "preload.cjs",
       "package.json",
-      "assets/app.ico"
+      "assets/app.ico",
+      "assets/fortress-cover.png",
+      "assets/battle-draw-cover.jpg"
     ],
     "win": {
       "icon": "assets/app.ico",
@@ -41,7 +43,7 @@
           ]
         }
       ],
-      "artifactName": "Fortress-Cave-Setup-${version}.${ext}"
+      "artifactName": "Three-Purple-Launcher-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -50,7 +52,7 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "runAfterFinish": true,
-      "shortcutName": "Fortress Cave"
+      "shortcutName": "Three Purple Launcher"
     },
     "publish": [
       {

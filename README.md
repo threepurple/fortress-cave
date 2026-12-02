@@ -4,7 +4,8 @@
 
 - **Jogar no navegador:** https://threepurple.github.io/fortress-cave/
 - **Informações e downloads:** https://threepurple.github.io/fortress-cave/download.html
-- **Launcher de teste Windows 64-bit 0.1.14:** https://github.com/threepurple/fortress-cave/releases/download/windows-v0.1.14-test/Fortress-Cave-Setup-0.1.14.exe
+- **Battle draw: ww2 (repositório e protótipo):** https://github.com/threepurple/battle-draw-ww2 — página jogável: https://threepurple.github.io/battle-draw-ww2/
+- **Biblioteca Three Purple para Windows 64-bit 0.1.15:** https://github.com/threepurple/fortress-cave/releases/download/windows-v0.1.15-test/Three-Purple-Launcher-Setup-0.1.15.exe
 - **APK de teste (Android 0.1.13):** https://github.com/threepurple/fortress-cave/releases/download/android-v0.1.13-test/app-debug.apk
 - **Histórico de versões:** https://github.com/threepurple/fortress-cave/releases
 
@@ -14,13 +15,14 @@ A campanha solo está disponível. Na versão 0.1.13, o cristal azul ganhou uma 
 
 O modo LAN não conseguiu encontrar um endereço de rede nos testes, e o antigo protótipo de servidor online não foi hospedado. O multiplayer só volta depois de novas correções e testes.
 
-## Windows
+## Biblioteca Three Purple
 
-- O instalador x64 0.1.14 instala só o launcher; na primeira abertura ele baixa o pacote do jogo separado e inicia a campanha.
-- Ao abrir, o launcher confere versões publicadas e baixa apenas os arquivos do jogo quando há uma versão nova; offline, inicia a última cópia instalada.
-- O launcher também atualiza a si próprio separadamente e pergunta antes de reiniciar para concluir.
+- O launcher Windows 0.1.15 mostra os jogos como cartões clicáveis. Fortress Cave abre por ali; Battle draw: ww2 mostra seu cartão “Em breve / Coming soon”.
+- **Battle draw: ww2 tem repositório próprio:** https://github.com/threepurple/battle-draw-ww2 — inclui um protótipo jogável 2D de fuga e luta pelos telhados de Berlim.
+- O instalador põe só a biblioteca. Ao jogar Fortress Cave, o launcher baixa/atualiza o pacote do jogo separado; sem internet, abre a cópia local existente.
+- A biblioteca também atualiza a si própria e pergunta antes de reiniciar para concluir.
 - Instalador de teste sem certificado comercial: o Windows pode avisar que o publicador é desconhecido. Baixe apenas pela página oficial, peça a um responsável para conferir e não desative o antivírus.
-- Os saves ficam na instalação local do launcher e não se misturam automaticamente com navegador ou Android.
+- Os saves ficam locais e não se misturam automaticamente com navegador ou Android.
 
 ## Android
 

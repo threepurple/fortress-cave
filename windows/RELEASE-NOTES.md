@@ -1,9 +1,9 @@
-Fortress Cave Launcher para Windows 64 bits (0.1.14).
+Three Purple Launcher para Windows 64 bits (0.1.15).
 
-- O instalador instala o launcher, não o pacote do jogo.
-- Na primeira abertura, o launcher baixa o pacote publicado do Fortress Cave e inicia o jogo.
-- Ao abrir de novo, procura uma versão nova do jogo e baixa somente o pacote atualizado separado do launcher. Se a internet não estiver disponível, abre a última versão já baixada.
-- O launcher também verifica as próprias atualizações em segundo plano e pergunta antes de reiniciar para instalar.
-- Campanha solo e Sandbox anual seguem como no jogo web; o multiplayer continua pausado para correções.
+- A biblioteca mostra os jogos da Three Purple como cartões clicáveis.
+- Fortress Cave pode ser iniciado da biblioteca; seu pacote separado baixa ao clicar e recebe atualizações independentes.
+- Battle draw: ww2 abre o cartão do projeto com “Em breve / Coming soon”.
+- A biblioteca verifica suas próprias atualizações e pergunta antes de reiniciar para instalá-las.
+- O launcher é instalado separado do jogo; Battle draw: ww2 ainda está em desenvolvimento.
 
 Instalador de teste sem assinatura digital comercial; o Windows pode avisar que o publicador é desconhecido. Baixe somente pela página oficial do projeto no GitHub e não desative a proteção do Windows.

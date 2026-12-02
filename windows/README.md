@@ -1,24 +1,24 @@
-# Fortress Cave Launcher para Windows
+# Three Purple Launcher para Windows
 
-O instalador x64 instala só o launcher Electron. Na primeira abertura, o launcher baixa o pacote separado do jogo, instala os arquivos na pasta local do usuário e abre a campanha. O jogo atualiza sem reinstalar o launcher; o app também atualiza a si próprio pelo `electron-updater`. Saves e versão do jogo ficam na pasta de dados deste usuário.
+A biblioteca desktop da Three Purple mostra os jogos como cartões clicáveis. Fortress Cave abre o jogo atual; Battle draw: ww2 abre seu cartão de projeto com “Em breve / Coming soon”.
 
-## Instalação do jogador
+## O que é instalado
 
-1. Abre a página de downloads oficial e baixa `Fortress-Cave-Launcher-Setup-0.1.14.exe`.
-2. Abre o instalador, escolhe a pasta e conclui.
-3. Na primeira abertura, aguarda o launcher baixar os arquivos do jogo. Depois ele abre a campanha.
-4. Em outras aberturas, o launcher compara com os pacotes Windows publicados e baixa só o pacote novo do jogo se houver. Sem internet, abre a última versão já instalada.
+O instalador x64 instala só o launcher (Electron), não o jogo completo. O Fortress Cave fica num pacote ZIP separado de aproximadamente 3 MiB; na primeira vez que o jogador clica em JOGAR, o launcher baixa os arquivos, verifica se `index.html` e `assets/` chegaram corretamente e abre o jogo. Esse primeiro download exige internet.
 
-## Atualizações separadas
+As atualizações do jogo são independentes das atualizações da biblioteca. Ao pedir para jogar/verificar o Fortress Cave, o launcher consulta as pré-releases Windows e baixa o ZIP do jogo se a versão publicada for mais nova. Os arquivos locais são trocados com backup; os dados locais do navegador não são removidos. Sem internet, abre a última versão que foi instalada com sucesso.
 
-- **Jogo:** consulta as publicações `windows-vX.Y.Z-test` em GitHub Releases; compara a versão local e baixa `Fortress-Cave-Game-X.Y.Z.zip` quando uma versão maior estiver publicada. O launcher guarda a pasta do jogo em `app.getPath('userData')/game` e troca os arquivos com backup, sem apagar localStorage/saves.
-- **Launcher:** `electron-updater` verifica o `latest.yml` da pré-release Windows; o pacote do launcher baixa em segundo plano e pergunta antes de reiniciar para instalar. Menu `Launcher` oferece uma verificação manual para jogo e aplicativo.
-- O HTML é executado localmente; a página de jogo não recebe acesso às APIs do Node/Electron. Não há pacote offline grande dentro do instalador do launcher.
+A própria biblioteca usa `electron-updater` para procurar o `latest.yml`, baixar uma versão nova em segundo plano e perguntar antes de reiniciar. Há verificações manuais no menu Biblioteca e na aba Atualizações.
 
-O instalador inicial é de teste sem certificado comercial; o Windows pode avisar que o publicador é desconhecido. Baixar apenas pela página oficial do GitHub e não desativar o Defender.
+O pacote do jogo instalado fica sob a pasta de dados do usuário Electron em `game/`; saves são locais e não se misturam automaticamente com Chrome, Android ou outro PC.
 
-## Criar e publicar uma versão
+## Build e publicação
 
-O workflow `.github/workflows/build-windows.yml` roda em `windows-latest`. Inicia manualmente com a nova versão do launcher (por exemplo `0.1.14`), empacota `index.html` + `assets/` em `Fortress-Cave-Game-<versão>.zip`, compila o instalador NSIS x64 e publica os dois na pré-release `windows-v<versão>-test`, junto com `latest.yml` e `.blockmap`. O arquivo `.zip` separado é o pacote que o launcher usa para atualizar o jogo.
+O workflow `.github/workflows/build-windows.yml` roda em `windows-latest`; inicia manualmente com uma versão de launcher, por exemplo `0.1.15`. Publica:
 
-A pasta do jogo e os saves ficam neste PC e não se misturam automaticamente com Chrome, APK Android ou outro computador.
+- `Three-Purple-Launcher-Setup-0.1.15.exe`, `.blockmap` e `latest.yml` para atualizar a biblioteca;
+- `Fortress-Cave-Game-0.1.15.zip` para atualizar o jogo separadamente.
+
+O launcher procura pacotes com nomes `Fortress-Cave-Game-X.Y.Z.zip` em releases `windows-vX.Y.Z-test`. Preserve os dois assets numa release de launcher para continuar atualizações futuras.
+
+O instalador é um build de teste sem certificado comercial; o Windows pode avisar que o publicador é desconhecido. Baixar apenas pela página oficial do projeto e nunca mandar chaves/certificados privados para o repositório.

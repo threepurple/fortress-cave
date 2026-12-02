@@ -1,12 +1,12 @@
-name: Build Fortress Cave for Windows
+name: Build Three Purple Launcher for Windows
 
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: Launcher release version (for example 0.1.14)
+        description: Launcher release version (for example 0.1.15)
         required: true
-        default: 0.1.14
+        default: 0.1.15
         type: string
 
 permissions:
@@ -57,7 +57,7 @@ jobs:
           $tag = "windows-v$env:APP_VERSION-test"
           gh release view $tag --repo $env:GH_REPO 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --repo $env:GH_REPO --title "Fortress Cave Windows $env:APP_VERSION" --notes-file windows/RELEASE-NOTES.md --prerelease
+            gh release create $tag --repo $env:GH_REPO --title "Three Purple Launcher Windows $env:APP_VERSION" --notes-file windows/RELEASE-NOTES.md --prerelease
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
           $files = @(Get-ChildItem windows/dist -File) + @(Get-ChildItem windows/dist-game -File)
@@ -69,7 +69,7 @@ jobs:
       - name: Keep installer as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Fortress-Cave-Windows-${{ inputs.version }}
+          name: Three-Purple-Launcher-Windows-${{ inputs.version }}
           path: |
             windows/dist/*
             windows/dist-game/*
